@@ -1,0 +1,492 @@
+{
+  "stalde": [
+    {
+      "id": "gylte",
+      "navn": "Gyltestald",
+      "stier": [
+        {
+          "id": "G1",
+          "kapacitet": 6
+        },
+        {
+          "id": "G2",
+          "kapacitet": 6
+        }
+      ]
+    },
+    {
+      "id": "loebe",
+      "navn": "Løbestald",
+      "stier": [
+        {
+          "id": "L1",
+          "kapacitet": 4
+        },
+        {
+          "id": "L2",
+          "kapacitet": 4
+        },
+        {
+          "id": "L3",
+          "kapacitet": 4
+        }
+      ]
+    },
+    {
+      "id": "draegtighed",
+      "navn": "Drægtighedsstald",
+      "stier": [
+        {
+          "id": "D1",
+          "kapacitet": 6
+        },
+        {
+          "id": "D2",
+          "kapacitet": 6
+        },
+        {
+          "id": "D3",
+          "kapacitet": 6
+        }
+      ]
+    },
+    {
+      "id": "fare",
+      "navn": "Farestald",
+      "stier": [
+        {
+          "id": "F1",
+          "kapacitet": 1
+        },
+        {
+          "id": "F2",
+          "kapacitet": 1
+        },
+        {
+          "id": "F3",
+          "kapacitet": 1
+        },
+        {
+          "id": "F4",
+          "kapacitet": 1
+        },
+        {
+          "id": "F5",
+          "kapacitet": 1
+        },
+        {
+          "id": "F6",
+          "kapacitet": 1
+        }
+      ]
+    },
+    {
+      "id": "syge",
+      "navn": "Sygestald",
+      "stier": [
+        {
+          "id": "S1",
+          "kapacitet": 2
+        },
+        {
+          "id": "S2",
+          "kapacitet": 2
+        }
+      ]
+    }
+  ],
+  "soeer": [
+    {
+      "id": 1001,
+      "navn": "Bella",
+      "alder": 7,
+      "sti": "G1",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti G1.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1002,
+      "navn": "Rosa",
+      "alder": 7,
+      "sti": "G1",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti G1.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1003,
+      "navn": "Lulu",
+      "alder": 6,
+      "sti": "G1",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti G1.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1004,
+      "navn": "Fie",
+      "alder": 8,
+      "sti": "G1",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti G1.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1005,
+      "navn": "Bodil",
+      "alder": 6,
+      "sti": "G2",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti G2.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1006,
+      "navn": "Trine",
+      "alder": 7,
+      "sti": "G2",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti G2.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1007,
+      "navn": "Frida",
+      "alder": 14,
+      "sti": "L1",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti L1.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1008,
+      "navn": "Ida",
+      "alder": 22,
+      "sti": "L1",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti L1.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1009,
+      "navn": "Asta",
+      "alder": 18,
+      "sti": "L1",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti L1.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1010,
+      "navn": "Hanne",
+      "alder": 30,
+      "sti": "L2",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti L2.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1011,
+      "navn": "Gerda",
+      "alder": 26,
+      "sti": "L2",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti L2.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1012,
+      "navn": "Lotte",
+      "alder": 20,
+      "sti": "D1",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti D1.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1013,
+      "navn": "Mille",
+      "alder": 24,
+      "sti": "D1",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti D1.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1014,
+      "navn": "Karen",
+      "alder": 31,
+      "sti": "D1",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti D1.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1015,
+      "navn": "Sofie",
+      "alder": 19,
+      "sti": "D1",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti D1.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1016,
+      "navn": "Agnes",
+      "alder": 28,
+      "sti": "D1",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti D1.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1017,
+      "navn": "Ella",
+      "alder": 23,
+      "sti": "D1",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti D1.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1018,
+      "navn": "Olga",
+      "alder": 35,
+      "sti": "D2",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti D2.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1019,
+      "navn": "Inge",
+      "alder": 21,
+      "sti": "D2",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti D2.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1020,
+      "navn": "Thea",
+      "alder": 27,
+      "sti": "D2",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti D2.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1021,
+      "navn": "Alma",
+      "alder": 33,
+      "sti": "D2",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti D2.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1022,
+      "navn": "Smilla",
+      "alder": 25,
+      "sti": "F1",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti F1.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1023,
+      "navn": "Vera",
+      "alder": 29,
+      "sti": "F2",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti F2.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1024,
+      "navn": "Dorte",
+      "alder": 38,
+      "sti": "F3",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti F3.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1025,
+      "navn": "Rigmor",
+      "alder": 22,
+      "sti": "F4",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti F4.",
+          "af": "system"
+        }
+      ]
+    },
+    {
+      "id": 1026,
+      "navn": "Grethe",
+      "alder": 41,
+      "sti": "S1",
+      "bemaerkning": "",
+      "registreret": "2026-12-01T07:00:00.000Z",
+      "historik": [
+        {
+          "tid": "2026-12-01T07:00:00.000Z",
+          "tekst": "Registreret som tilgang i sti S1.",
+          "af": "system"
+        }
+      ]
+    }
+  ],
+  "flytninger": [],
+  "afgange": []
+}
