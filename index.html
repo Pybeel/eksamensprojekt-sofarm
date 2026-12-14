@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sofarm – Log ind</title>
+
+  <!-- CSS indlæses i denne rækkefølge:
+       1. variabler   = farver, fonte, afstande (design tokens)
+       2. base        = nulstilling, typografi og layout
+       3. komponenter = knapper, formularer, stier osv. -->
+  <link rel="stylesheet" href="css/variabler.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/komponenter.css">
+</head>
+<body>
+
+  <!--
+    LOGIN-SIDE
+    Krav: kun bestemte personer må flytte søer.
+    Formularen sendes senere til serveren, som tjekker brugernavn
+    og adgangskode. Indtil da sender den bare videre til farm.html.
+  -->
+  <main class="login">
+    <h1>Sofarm</h1>
+    <p>Log ind for at se og flytte søer.</p>
+
+    <!-- Fejlbesked vises, hvis login mislykkes (fjern "hidden" i JS) -->
+    <p class="besked besked--fejl" id="login-fejl" role="alert" hidden>
+      Forkert brugernavn eller adgangskode.
+    </p>
+
+    <form action="farm.html" method="get" id="login-form">
+      <div class="felt">
+        <label class="felt__label" for="brugernavn">Brugernavn</label>
+        <input class="felt__input" type="text" id="brugernavn" name="brugernavn" required autocomplete="username">
+      </div>
+
+      <div class="felt">
+        <label class="felt__label" for="adgangskode">Adgangskode</label>
+        <input class="felt__input" type="password" id="adgangskode" name="adgangskode" required autocomplete="current-password">
+      </div>
+
+      <button type="submit" class="knap">Log ind</button>
+    </form>
+  </main>
+
+</body>
+</html>
