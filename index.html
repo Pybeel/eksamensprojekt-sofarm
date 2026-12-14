@@ -18,8 +18,8 @@
   <!--
     LOGIN-SIDE
     Krav: kun bestemte personer må flytte søer.
-    Formularen sendes senere til serveren, som tjekker brugernavn
-    og adgangskode. Indtil da sender den bare videre til farm.html.
+    js/login.js sender brugernavn og adgangskode til serveren,
+    som tjekker dem. Er de rigtige, går man videre til farm.html.
   -->
   <main class="login">
     <h1>Sofarm</h1>
@@ -30,7 +30,8 @@
       Forkert brugernavn eller adgangskode.
     </p>
 
-    <form action="farm.html" method="get" id="login-form">
+    <!-- method="post": adgangskoden må aldrig ende i adresselinjen -->
+    <form method="post" id="login-form">
       <div class="felt">
         <label class="felt__label" for="brugernavn">Brugernavn</label>
         <input class="felt__input" type="text" id="brugernavn" name="brugernavn" required autocomplete="username">
@@ -45,5 +46,7 @@
     </form>
   </main>
 
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
 </body>
 </html>

@@ -13,6 +13,8 @@
    6. Stald, sti og so
    7. Dialog (pop-up til ny so)
    8. Login-boks
+   9. Flytteliste (tabel), regler og historik
+   10. Udskrift (kun flyttelisten)
    ========================================================== */
 
 
@@ -95,6 +97,12 @@
 .knap--lille {
   padding: var(--afstand-xs) var(--afstand-m);
   font-size: var(--tekst-s);
+}
+
+/* Knap der ikke kan bruges lige nu (fx mens der logges ind) */
+.knap:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 
@@ -277,6 +285,29 @@
   opacity: 0.4;
 }
 
+/* Soen kan ikke trækkes (assistent, eller hun venter allerede på flytning) */
+.so--laast {
+  cursor: pointer;
+}
+
+/* Soen er flyttet hertil i databasen, men ikke fysisk endnu */
+.so--afventer {
+  border-style: dashed;
+  background-color: var(--farve-advarsel-lys);
+}
+
+/* "Skygge" i den gamle sti: soen står her stadig fysisk */
+.so--skygge {
+  border-style: dashed;
+  border-color: var(--farve-kant);
+  color: var(--farve-tekst-svag);
+  cursor: default;
+}
+
+.so--skygge:hover {
+  background-color: var(--farve-baggrund);
+}
+
 
 /* ---------- 7. DIALOG (POP-UP) ---------- */
 
@@ -301,6 +332,41 @@
   gap: var(--afstand-s);
 }
 
+.dialog h3 {
+  margin-top: var(--afstand-m);
+  margin-bottom: var(--afstand-s);
+}
+
+/* Felt og knap på én linje (fx "Flyt til" + knappen "Flyt") */
+.form-raekke {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--afstand-s);
+  margin-top: var(--afstand-m);
+}
+
+.form-raekke .felt {
+  flex: 1;
+  min-width: 160px;
+}
+
+.form-raekke .knap {
+  margin-bottom: var(--afstand-m);
+}
+
+/* Data om en so: navn til venstre, værdi til højre */
+.so-info {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--afstand-xs) var(--afstand-m);
+  font-size: var(--tekst-s);
+}
+
+.so-info dt {
+  font-weight: var(--vaegt-fed);
+}
+
 
 /* ---------- 8. LOGIN-BOKS ---------- */
 
@@ -316,4 +382,100 @@
 
 .login .knap {
   width: 100%;
+}
+
+
+/* ---------- 9. FLYTTELISTE, REGLER OG HISTORIK ---------- */
+
+/* Tabellen kan scrolles sidelæns på små skærme */
+.tabel-ramme {
+  overflow-x: auto;
+}
+
+.tabel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--tekst-s);
+}
+
+.tabel th,
+.tabel td {
+  padding: var(--afstand-s);
+  border-bottom: 1px solid var(--farve-kant);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tabel th {
+  color: var(--farve-tekst-svag);
+}
+
+/* Regler for flytning (kan foldes ud) */
+.regler {
+  margin-bottom: var(--afstand-l);
+  padding: var(--afstand-s) var(--afstand-m);
+  border-radius: var(--hjoerne);
+  background-color: var(--farve-baggrund);
+  box-shadow: var(--skygge);
+}
+
+.regler summary {
+  font-weight: var(--vaegt-fed);
+  cursor: pointer;
+}
+
+.regler__liste {
+  margin: var(--afstand-s) 0 0 var(--afstand-l);
+  font-size: var(--tekst-s);
+}
+
+/* Lille hjælpetekst over staldene */
+.hjaelp {
+  font-size: var(--tekst-s);
+  color: var(--farve-tekst-svag);
+}
+
+/* Historik for en so og listen over afgange */
+.historik {
+  max-height: 180px;
+  overflow-y: auto;
+  margin-left: var(--afstand-m);
+  font-size: var(--tekst-s);
+  color: var(--farve-tekst-svag);
+}
+
+/* Vises kun på udskriften */
+.kun-print {
+  display: none;
+}
+
+
+/* ---------- 10. UDSKRIFT ---------- */
+
+/* Når flyttelisten udskrives, vises KUN flyttelisten */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .flytteliste,
+  .flytteliste * {
+    visibility: visible;
+  }
+
+  .flytteliste {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-shadow: none;
+  }
+
+  .skjul-print {
+    display: none !important;
+  }
+
+  .kun-print {
+    display: block;
+  }
 }
