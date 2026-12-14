@@ -1,0 +1,319 @@
+/* ==========================================================
+   KOMPONENTER
+   ----------------------------------------------------------
+   Genbrugelige byggeklodser. Hver komponent har sit eget
+   klassenavn, og varianter skrives med "--" (fx .knap--fare).
+
+   Indhold:
+   1. Header
+   2. Knapper
+   3. Formularer
+   4. Beskeder (fejl/succes)
+   5. Overblik (tal for hele farmen)
+   6. Stald, sti og so
+   7. Dialog (pop-up til ny so)
+   8. Login-boks
+   ========================================================== */
+
+
+/* ---------- 1. HEADER ---------- */
+
+.header {
+  border-bottom: 1px solid var(--farve-kant);
+  background-color: var(--farve-baggrund);
+}
+
+/* Logo til venstre, menu til højre */
+.header__indhold {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--afstand-m);
+  padding-block: var(--afstand-m);
+}
+
+.header__logo {
+  font-family: var(--font-overskrift);
+  font-size: var(--tekst-l);
+  font-weight: var(--vaegt-fed);
+  color: var(--farve-primaer);
+  text-decoration: none;
+}
+
+.header__bruger {
+  display: flex;
+  align-items: center;
+  gap: var(--afstand-m);
+  font-size: var(--tekst-s);
+  color: var(--farve-tekst-svag);
+}
+
+
+/* ---------- 2. KNAPPER ---------- */
+
+/* Standardknap (primær). Virker på både <a> og <button> */
+.knap {
+  display: inline-block;
+  padding: var(--afstand-s) var(--afstand-l);
+  border: 2px solid var(--farve-primaer);
+  border-radius: var(--hjoerne-rund);
+  background-color: var(--farve-primaer);
+  color: var(--farve-baggrund);
+  font-family: inherit;
+  font-size: var(--tekst-m);
+  font-weight: var(--vaegt-fed);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--overgang), color var(--overgang);
+}
+
+.knap:hover {
+  background-color: var(--farve-primaer-hover);
+  border-color: var(--farve-primaer-hover);
+  color: var(--farve-baggrund);
+}
+
+/* Variant: gennemsigtig knap med kant */
+.knap--sekundaer {
+  background-color: transparent;
+  color: var(--farve-primaer);
+}
+
+/* Variant: rød knap til farlige handlinger (fx registrér afgang) */
+.knap--fare {
+  border-color: var(--farve-fejl);
+  background-color: var(--farve-fejl);
+}
+
+.knap--fare:hover {
+  border-color: var(--farve-fejl);
+  background-color: var(--farve-fejl);
+  opacity: 0.85;
+}
+
+/* Variant: mindre knap */
+.knap--lille {
+  padding: var(--afstand-xs) var(--afstand-m);
+  font-size: var(--tekst-s);
+}
+
+
+/* ---------- 3. FORMULARER ---------- */
+
+/* Ét felt = label + input stablet lodret */
+.felt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--afstand-xs);
+  margin-bottom: var(--afstand-m);
+}
+
+.felt__label {
+  font-size: var(--tekst-s);
+  font-weight: var(--vaegt-fed);
+}
+
+.felt__input {
+  padding: var(--afstand-s) var(--afstand-m);
+  border: 1px solid var(--farve-kant);
+  border-radius: var(--hjoerne);
+  font-family: inherit;
+  font-size: var(--tekst-m);
+}
+
+/* Rød kant når browseren melder ugyldigt input (efter brugeren har skrevet) */
+.felt__input:user-invalid {
+  border-color: var(--farve-fejl);
+}
+
+
+/* ---------- 4. BESKEDER (FEJL/SUCCES) ---------- */
+
+/* Bruges til at fortælle brugeren, hvad der gik godt eller galt */
+.besked {
+  padding: var(--afstand-s) var(--afstand-m);
+  border-left: 4px solid var(--farve-kant);
+  border-radius: var(--hjoerne);
+  background-color: var(--farve-baggrund-alt);
+  margin-bottom: var(--afstand-m);
+}
+
+.besked--succes {
+  border-color: var(--farve-succes);
+  background-color: var(--farve-succes-lys);
+}
+
+.besked--fejl {
+  border-color: var(--farve-fejl);
+  background-color: var(--farve-fejl-lys);
+}
+
+
+/* ---------- 5. OVERBLIK ---------- */
+
+/* Små bokse med nøgletal for hele farmen */
+.overblik {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--afstand-m);
+  margin-bottom: var(--afstand-l);
+}
+
+.overblik__tal {
+  padding: var(--afstand-m);
+  border-radius: var(--hjoerne);
+  background-color: var(--farve-baggrund);
+  box-shadow: var(--skygge);
+}
+
+.overblik__vaerdi {
+  display: block;
+  font-family: var(--font-overskrift);
+  font-size: var(--tekst-xl);
+  font-weight: var(--vaegt-fed);
+  color: var(--farve-primaer);
+}
+
+.overblik__navn {
+  font-size: var(--tekst-s);
+  color: var(--farve-tekst-svag);
+}
+
+
+/* ---------- 6. STALD, STI OG SO ---------- */
+
+/* En stald er en hvid boks med en række stier indeni */
+.stald {
+  margin-bottom: var(--afstand-l);
+  padding: var(--afstand-m);
+  border-radius: var(--hjoerne);
+  background-color: var(--farve-baggrund);
+  box-shadow: var(--skygge);
+}
+
+.stald__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--afstand-m);
+}
+
+.stald__info {
+  font-size: var(--tekst-s);
+  color: var(--farve-tekst-svag);
+}
+
+/* Stierne fordeles i kolonner, der ombrydes på små skærme */
+.stald__stier {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--afstand-m);
+}
+
+/* En sti er en "drop-zone", hvor søer kan trækkes hen */
+.sti {
+  min-height: 120px;
+  padding: var(--afstand-s);
+  border: 2px dashed var(--farve-kant);
+  border-radius: var(--hjoerne);
+  background-color: var(--farve-baggrund-alt);
+  transition: border-color var(--overgang), background-color var(--overgang);
+}
+
+.sti__top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--afstand-s);
+  font-size: var(--tekst-s);
+  font-weight: var(--vaegt-fed);
+}
+
+/* Antal søer / kapacitet, fx "2/4" */
+.sti__antal {
+  color: var(--farve-tekst-svag);
+}
+
+.sti__soeer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--afstand-xs);
+}
+
+/* Tilstande, som JavaScript sætter under drag-and-drop:
+   --gyldig   = soen MÅ flyttes hertil
+   --ugyldig  = soen må IKKE flyttes hertil (regel brudt)
+   --fuld     = stien er fyldt op */
+.sti--gyldig {
+  border-color: var(--farve-succes);
+  background-color: var(--farve-succes-lys);
+}
+
+.sti--ugyldig {
+  border-color: var(--farve-fejl);
+  background-color: var(--farve-fejl-lys);
+}
+
+.sti--fuld .sti__antal {
+  color: var(--farve-advarsel);
+}
+
+/* En so vises som en lille "pille", der kan trækkes */
+.so {
+  padding: var(--afstand-xs) var(--afstand-s);
+  border: 1px solid var(--farve-primaer);
+  border-radius: var(--hjoerne-rund);
+  background-color: var(--farve-baggrund);
+  font-size: var(--tekst-s);
+  font-family: inherit;
+  cursor: grab;
+}
+
+.so:hover {
+  background-color: var(--farve-succes-lys);
+}
+
+/* Mens soen trækkes, bliver den gennemsigtig */
+.so--traekkes {
+  opacity: 0.4;
+}
+
+
+/* ---------- 7. DIALOG (POP-UP) ---------- */
+
+/* <dialog> er indbygget i HTML og åbnes med .showModal() i JS */
+.dialog {
+  width: min(90vw, 420px);
+  margin: auto;
+  padding: var(--afstand-l);
+  border: none;
+  border-radius: var(--hjoerne);
+  box-shadow: var(--skygge);
+}
+
+/* Den mørke baggrund bag dialogen */
+.dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.dialog__knapper {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--afstand-s);
+}
+
+
+/* ---------- 8. LOGIN-BOKS ---------- */
+
+/* Centreret boks midt på skærmen */
+.login {
+  width: min(90vw, 380px);
+  margin: var(--afstand-xl) auto;
+  padding: var(--afstand-l);
+  border-radius: var(--hjoerne);
+  background-color: var(--farve-baggrund);
+  box-shadow: var(--skygge);
+}
+
+.login .knap {
+  width: 100%;
+}

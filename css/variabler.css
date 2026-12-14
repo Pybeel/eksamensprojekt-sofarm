@@ -1,0 +1,67 @@
+/* ==========================================================
+   VARIABLER (DESIGN TOKENS)
+   ----------------------------------------------------------
+   Her samles ALLE faste værdier: farver, skrift, afstande osv.
+   Resten af CSS'en bruger kun disse variabler – så hvis en
+   farve ændres i Figma, skal den kun rettes ét sted: her.
+
+   OBS: Værdierne er pladsholdere. Ret dem til, så de matcher
+   farver, fonte og afstande i Figma-designet.
+   ========================================================== */
+
+:root {
+  /* ---------- FARVER ---------- */
+  /* Primær farve: knapper, links og vigtige elementer */
+  --farve-primaer: #2f5d3a;
+  --farve-primaer-hover: #244a2e;   /* lidt mørkere ved hover */
+
+  /* Sekundær farve: accenter og fremhævninger */
+  --farve-sekundaer: #e8b04b;
+
+  /* Neutrale farver: tekst og baggrunde */
+  --farve-tekst: #1e1e1e;
+  --farve-tekst-svag: #5c5c5c;      /* mindre vigtig tekst */
+  --farve-baggrund: #ffffff;
+  --farve-baggrund-alt: #f5f2ea;    /* sidens baggrund bag kortene */
+  --farve-kant: #dcd7cc;            /* tynde linjer og rammer */
+
+  /* Statusfarver: bruges til beskeder og regler for flytning */
+  --farve-succes: #2e7d32;          /* gyldig handling */
+  --farve-succes-lys: #e6f4e7;
+  --farve-fejl: #c62828;            /* ugyldig flytning / fejl */
+  --farve-fejl-lys: #fdecea;
+  --farve-advarsel: #b26a00;        /* fx sti næsten fuld */
+  --farve-advarsel-lys: #fff4e0;
+
+  /* ---------- TYPOGRAFI ---------- */
+  --font-overskrift: "Georgia", serif;
+  --font-tekst: "Helvetica Neue", Arial, sans-serif;
+
+  /* Skriftstørrelser: én skala, så alle størrelser hænger sammen */
+  --tekst-xs: 0.75rem;   /* 12px */
+  --tekst-s: 0.875rem;   /* 14px */
+  --tekst-m: 1rem;       /* 16px: standard brødtekst */
+  --tekst-l: 1.25rem;    /* 20px */
+  --tekst-xl: 1.75rem;   /* 28px */
+  --tekst-xxl: 2.5rem;   /* 40px */
+
+  --linjehoejde: 1.6;
+  --linjehoejde-overskrift: 1.2;
+  --vaegt-normal: 400;
+  --vaegt-fed: 700;
+
+  /* ---------- AFSTANDE ---------- */
+  /* Afstande bygget på 8px-systemet (nemt at holde ensartet) */
+  --afstand-xs: 0.25rem; /* 4px */
+  --afstand-s: 0.5rem;   /* 8px */
+  --afstand-m: 1rem;     /* 16px */
+  --afstand-l: 2rem;     /* 32px */
+  --afstand-xl: 4rem;    /* 64px */
+
+  /* ---------- ØVRIGE ---------- */
+  --hjoerne: 8px;                    /* afrundede hjørner */
+  --hjoerne-rund: 999px;             /* helt runde (knapper, søer) */
+  --skygge: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --max-bredde: 1200px;              /* max bredde på indholdet */
+  --overgang: 0.2s ease;             /* standard animation ved hover */
+}

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sofarm – Oversigt</title>
+
+  <link rel="stylesheet" href="css/variabler.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/komponenter.css">
+</head>
+<body>
+
+  <!-- ===== HEADER: logo, bruger og log ud ===== -->
+  <header class="header">
+    <div class="container header__indhold">
+      <a href="farm.html" class="header__logo">Sofarm</a>
+
+      <div class="header__bruger">
+        <span>Logget ind som <strong>Bruger</strong></span>
+        <a href="index.html" class="knap knap--sekundaer knap--lille">Log ud</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container sektion">
+
+    <!-- ===== TOP: titel og knap til ny so ===== -->
+    <div class="side-top">
+      <h1>Farmens oversigt</h1>
+      <button class="knap" id="ny-so-knap">+ Registrér tilgang</button>
+    </div>
+
+    <!-- Beskeder til brugeren, fx "Ugyldig flytning" (styres af JS) -->
+    <p class="besked besked--fejl" id="besked" role="alert" hidden></p>
+
+    <!-- ===== OVERBLIK: tal for hele farmen ===== -->
+    <!-- Tallene beregnes senere ud fra data hentet fra serveren -->
+    <section class="overblik" aria-label="Overblik">
+      <div class="overblik__tal">
+        <span class="overblik__vaerdi">4</span>
+        <span class="overblik__navn">Stalde</span>
+      </div>
+      <div class="overblik__tal">
+        <span class="overblik__vaerdi">8</span>
+        <span class="overblik__navn">Stier</span>
+      </div>
+      <div class="overblik__tal">
+        <span class="overblik__vaerdi">6</span>
+        <span class="overblik__navn">Søer i alt</span>
+      </div>
+    </section>
+
+    <!--
+      ===== STALDE =====
+      Krav: mindst 4 stalde (gylte-, løbe-, drægtigheds- og farestald),
+      hver med et antal stier.
+
+      Opbygning:
+        .stald  -> en stald  (data-stald = staldens id)
+        .sti    -> en sti    (data-kapacitet = max antal søer)
+        .so     -> en so     (draggable="true" så den kan trækkes)
+
+      Indholdet her er eksempler. Senere bygges det med JavaScript
+      ud fra farmens aktuelle tilstand, som hentes fra serveren.
+    -->
+
+    <!-- Gyltestald -->
+    <section class="stald" data-stald="gylte">
+      <div class="stald__top">
+        <h2>Gyltestald</h2>
+        <span class="stald__info">2 stier · 2 søer</span>
+      </div>
+      <div class="stald__stier">
+        <div class="sti" data-sti="G1" data-kapacitet="4">
+          <div class="sti__top"><span>Sti G1</span><span class="sti__antal">2/4</span></div>
+          <div class="sti__soeer">
+            <button class="so" draggable="true" data-so-id="1001">#1001 Bella</button>
+            <button class="so" draggable="true" data-so-id="1002">#1002 Rosa</button>
+          </div>
+        </div>
+        <div class="sti" data-sti="G2" data-kapacitet="4">
+          <div class="sti__top"><span>Sti G2</span><span class="sti__antal">0/4</span></div>
+          <div class="sti__soeer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Løbestald -->
+    <section class="stald" data-stald="loebe">
+      <div class="stald__top">
+        <h2>Løbestald</h2>
+        <span class="stald__info">2 stier · 1 so</span>
+      </div>
+      <div class="stald__stier">
+        <div class="sti" data-sti="L1" data-kapacitet="2">
+          <div class="sti__top"><span>Sti L1</span><span class="sti__antal">1/2</span></div>
+          <div class="sti__soeer">
+            <button class="so" draggable="true" data-so-id="1003">#1003 Frida</button>
+          </div>
+        </div>
+        <div class="sti" data-sti="L2" data-kapacitet="2">
+          <div class="sti__top"><span>Sti L2</span><span class="sti__antal">0/2</span></div>
+          <div class="sti__soeer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Drægtighedsstald -->
+    <section class="stald" data-stald="draegtighed">
+      <div class="stald__top">
+        <h2>Drægtighedsstald</h2>
+        <span class="stald__info">2 stier · 2 søer</span>
+      </div>
+      <div class="stald__stier">
+        <!-- Klassen sti--fuld markerer, at stien ikke kan tage flere søer -->
+        <div class="sti sti--fuld" data-sti="D1" data-kapacitet="2">
+          <div class="sti__top"><span>Sti D1</span><span class="sti__antal">2/2</span></div>
+          <div class="sti__soeer">
+            <button class="so" draggable="true" data-so-id="1004">#1004 Lotte</button>
+            <button class="so" draggable="true" data-so-id="1005">#1005 Mille</button>
+          </div>
+        </div>
+        <div class="sti" data-sti="D2" data-kapacitet="2">
+          <div class="sti__top"><span>Sti D2</span><span class="sti__antal">0/2</span></div>
+          <div class="sti__soeer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Farestald -->
+    <section class="stald" data-stald="fare">
+      <div class="stald__top">
+        <h2>Farestald</h2>
+        <span class="stald__info">2 stier · 1 so</span>
+      </div>
+      <div class="stald__stier">
+        <div class="sti" data-sti="F1" data-kapacitet="1">
+          <div class="sti__top"><span>Sti F1</span><span class="sti__antal">1/1</span></div>
+          <div class="sti__soeer">
+            <button class="so" draggable="true" data-so-id="1006">#1006 Smilla</button>
+          </div>
+        </div>
+        <div class="sti" data-sti="F2" data-kapacitet="1">
+          <div class="sti__top"><span>Sti F2</span><span class="sti__antal">0/1</span></div>
+          <div class="sti__soeer"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!--
+    ===== DIALOG: registrér tilgang (ny so) =====
+    Krav: ved nytilgang skal man kunne registrere data om soen
+    (id-nummer, navn, alder m.m.). Åbnes med knappen "+ Registrér tilgang".
+  -->
+  <dialog class="dialog" id="ny-so-dialog">
+    <h2>Registrér ny so</h2>
+
+    <!-- method="dialog" lukker dialogen, når formularen sendes -->
+    <form method="dialog" id="ny-so-form">
+      <div class="felt">
+        <label class="felt__label" for="so-id">ID-nummer</label>
+        <input class="felt__input" type="number" id="so-id" name="id" required min="1">
+      </div>
+
+      <div class="felt">
+        <label class="felt__label" for="so-navn">Navn</label>
+        <input class="felt__input" type="text" id="so-navn" name="navn">
+      </div>
+
+      <div class="felt">
+        <label class="felt__label" for="so-alder">Alder (måneder)</label>
+        <input class="felt__input" type="number" id="so-alder" name="alder" min="0">
+      </div>
+
+      <div class="felt">
+        <label class="felt__label" for="so-sti">Placér i sti</label>
+        <select class="felt__input" id="so-sti" name="sti" required>
+          <option value="G1">Gyltestald – Sti G1</option>
+          <option value="G2">Gyltestald – Sti G2</option>
+        </select>
+      </div>
+
+      <div class="dialog__knapper">
+        <!-- formnovalidate: "Annullér" lukker uden at tjekke felterne -->
+        <button type="submit" value="annuller" class="knap knap--sekundaer" formnovalidate>Annullér</button>
+        <button type="submit" value="gem" class="knap">Gem</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- JavaScript indlæses til sidst, så HTML'en er klar først -->
+  <script src="js/script.js"></script>
+</body>
+</html>

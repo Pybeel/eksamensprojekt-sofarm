@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sofarm – Designsystem</title>
+
+  <!-- Samme CSS-filer som resten af sitet, så oversigten altid er opdateret -->
+  <link rel="stylesheet" href="css/variabler.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/komponenter.css">
+
+  <!-- Lidt ekstra styling KUN til denne oversigtsside -->
+  <style>
+    .farvefelt {
+      height: 64px;
+      border: 1px solid var(--farve-kant);
+      border-radius: var(--hjoerne);
+      margin-bottom: var(--afstand-s);
+    }
+    .raekke {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--afstand-m);
+      align-items: center;
+    }
+    .afstand-boks {
+      height: 16px;
+      margin-top: var(--afstand-s);
+      background-color: var(--farve-sekundaer);
+    }
+    .gitter {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--afstand-m);
+    }
+  </style>
+</head>
+<body>
+
+  <!--
+    DESIGNSYSTEM
+    En oversigt over projektets farver, typografi, afstande og komponenter.
+    Bruges som opslagsværk, når der bygges nye sider.
+  -->
+
+  <main class="container sektion">
+    <h1>Designsystem</h1>
+    <p>Alle værdier kommer fra <code>css/variabler.css</code>. Komponenterne ligger i <code>css/komponenter.css</code>.</p>
+
+    <!-- ===== 1. FARVER ===== -->
+    <section class="stald">
+      <h2>Farver</h2>
+      <div class="gitter">
+        <div><div class="farvefelt" style="background: var(--farve-primaer)"></div>Primær<br><code>--farve-primaer</code></div>
+        <div><div class="farvefelt" style="background: var(--farve-sekundaer)"></div>Sekundær<br><code>--farve-sekundaer</code></div>
+        <div><div class="farvefelt" style="background: var(--farve-tekst)"></div>Tekst<br><code>--farve-tekst</code></div>
+        <div><div class="farvefelt" style="background: var(--farve-baggrund-alt)"></div>Baggrund<br><code>--farve-baggrund-alt</code></div>
+        <div><div class="farvefelt" style="background: var(--farve-succes)"></div>Succes<br><code>--farve-succes</code></div>
+        <div><div class="farvefelt" style="background: var(--farve-fejl)"></div>Fejl<br><code>--farve-fejl</code></div>
+        <div><div class="farvefelt" style="background: var(--farve-advarsel)"></div>Advarsel<br><code>--farve-advarsel</code></div>
+      </div>
+    </section>
+
+    <!-- ===== 2. TYPOGRAFI ===== -->
+    <section class="stald">
+      <h2>Typografi</h2>
+      <h1>Overskrift 1 (h1)</h1>
+      <h2>Overskrift 2 (h2)</h2>
+      <h3>Overskrift 3 (h3)</h3>
+      <p>Brødtekst (p): Dette er almindelig tekst med et <a href="#">link</a> i.</p>
+    </section>
+
+    <!-- ===== 3. AFSTANDE ===== -->
+    <section class="stald">
+      <h2>Afstande</h2>
+      <code>--afstand-xs (4px)</code><div class="afstand-boks" style="width: var(--afstand-xs)"></div>
+      <code>--afstand-s (8px)</code><div class="afstand-boks" style="width: var(--afstand-s)"></div>
+      <code>--afstand-m (16px)</code><div class="afstand-boks" style="width: var(--afstand-m)"></div>
+      <code>--afstand-l (32px)</code><div class="afstand-boks" style="width: var(--afstand-l)"></div>
+      <code>--afstand-xl (64px)</code><div class="afstand-boks" style="width: var(--afstand-xl)"></div>
+    </section>
+
+    <!-- ===== 4. KNAPPER ===== -->
+    <section class="stald">
+      <h2>Knapper</h2>
+      <div class="raekke">
+        <button class="knap">Primær</button>
+        <button class="knap knap--sekundaer">Sekundær</button>
+        <button class="knap knap--fare">Registrér afgang</button>
+        <button class="knap knap--lille">Lille</button>
+      </div>
+    </section>
+
+    <!-- ===== 5. FORMULAR OG BESKEDER ===== -->
+    <section class="stald">
+      <h2>Formular og beskeder</h2>
+      <div class="felt">
+        <label class="felt__label" for="eksempel">Label</label>
+        <input class="felt__input" id="eksempel" type="text" placeholder="Inputfelt">
+      </div>
+      <p class="besked besked--succes">Soen er flyttet.</p>
+      <p class="besked besked--fejl">Ugyldig flytning: en so må ikke flyttes fra gyltesti til faresti.</p>
+    </section>
+
+    <!-- ===== 6. STI OG SO ===== -->
+    <section class="stald">
+      <h2>Sti og so</h2>
+      <p>Tilstande under drag-and-drop: normal, gyldig, ugyldig og fuld.</p>
+      <div class="stald__stier">
+        <div class="sti">
+          <div class="sti__top"><span>.sti</span><span class="sti__antal">1/4</span></div>
+          <div class="sti__soeer"><button class="so">#1001 Bella</button></div>
+        </div>
+        <div class="sti sti--gyldig">
+          <div class="sti__top"><span>.sti--gyldig</span><span class="sti__antal">1/4</span></div>
+          <div class="sti__soeer"><button class="so">#1002 Rosa</button></div>
+        </div>
+        <div class="sti sti--ugyldig">
+          <div class="sti__top"><span>.sti--ugyldig</span><span class="sti__antal">1/4</span></div>
+          <div class="sti__soeer"><button class="so so--traekkes">.so--traekkes</button></div>
+        </div>
+        <div class="sti sti--fuld">
+          <div class="sti__top"><span>.sti--fuld</span><span class="sti__antal">2/2</span></div>
+          <div class="sti__soeer"><button class="so">#1004</button><button class="so">#1005</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
