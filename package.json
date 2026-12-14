@@ -1,0 +1,14 @@
+{
+  "name": "eksamensprojekt-sofarm",
+  "version": "1.0.0",
+  "description": "Webapp der holder styr på søernes placering i en sofarm (eksamensprojekt, 1. semester webudvikling)",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
