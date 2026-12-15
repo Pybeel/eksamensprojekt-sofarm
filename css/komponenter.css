@@ -38,7 +38,7 @@
   font-family: var(--font-overskrift);
   font-size: var(--tekst-l);
   font-weight: var(--vaegt-fed);
-  color: var(--farve-primaer);
+  color: var(--farve-tekst);
   text-decoration: none;
 }
 
@@ -56,15 +56,17 @@
 /* Standardknap (primær). Virker på både <a> og <button> */
 .knap {
   display: inline-block;
-  padding: var(--afstand-s) var(--afstand-l);
-  border: 2px solid var(--farve-primaer);
-  border-radius: var(--hjoerne-rund);
+  padding: var(--afstand-s) var(--afstand-m);
+  border: 1px solid var(--farve-primaer);
+  border-radius: var(--hjoerne);
   background-color: var(--farve-primaer);
   color: var(--farve-baggrund);
   font-family: inherit;
-  font-size: var(--tekst-m);
+  font-size: var(--tekst-s);
+  line-height: 1.5;
   font-weight: var(--vaegt-fed);
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color var(--overgang), color var(--overgang);
 }
@@ -75,10 +77,17 @@
   color: var(--farve-baggrund);
 }
 
-/* Variant: gennemsigtig knap med kant */
+/* Variant: hvid knap med kant */
 .knap--sekundaer {
-  background-color: transparent;
-  color: var(--farve-primaer);
+  border-color: var(--farve-kant-staerk);
+  background-color: var(--farve-baggrund);
+  color: var(--farve-tekst);
+}
+
+.knap--sekundaer:hover {
+  border-color: var(--farve-kant-staerk);
+  background-color: var(--farve-baggrund-svag);
+  color: var(--farve-tekst);
 }
 
 /* Variant: rød knap til farlige handlinger (fx registrér afgang) */
@@ -95,8 +104,8 @@
 
 /* Variant: mindre knap */
 .knap--lille {
-  padding: var(--afstand-xs) var(--afstand-m);
-  font-size: var(--tekst-s);
+  padding: var(--afstand-xs) var(--afstand-s);
+  font-size: var(--tekst-xs);
 }
 
 /* Knap der ikke kan bruges lige nu (fx mens der logges ind) */
@@ -118,15 +127,23 @@
 
 .felt__label {
   font-size: var(--tekst-s);
-  font-weight: var(--vaegt-fed);
+  font-weight: var(--vaegt-medium);
 }
 
 .felt__input {
   padding: var(--afstand-s) var(--afstand-m);
-  border: 1px solid var(--farve-kant);
+  border: 1px solid var(--farve-kant-staerk);
   border-radius: var(--hjoerne);
+  background-color: var(--farve-baggrund);
+  color: var(--farve-tekst);
   font-family: inherit;
   font-size: var(--tekst-m);
+}
+
+.felt__input:focus-visible {
+  outline: 2px solid var(--farve-sekundaer);
+  outline-offset: 0;
+  border-color: var(--farve-sekundaer);
 }
 
 /* Rød kant når browseren melder ugyldigt input (efter brugeren har skrevet) */
@@ -168,8 +185,8 @@
 }
 
 .overblik__tal {
-  padding: var(--afstand-m);
-  border-radius: var(--hjoerne);
+  padding: var(--afstand-m) var(--afstand-ml);
+  border-radius: var(--hjoerne-stor);
   background-color: var(--farve-baggrund);
   box-shadow: var(--skygge);
 }
@@ -177,9 +194,9 @@
 .overblik__vaerdi {
   display: block;
   font-family: var(--font-overskrift);
-  font-size: var(--tekst-xl);
+  font-size: var(--tekst-xxl);
   font-weight: var(--vaegt-fed);
-  color: var(--farve-primaer);
+  color: var(--farve-tekst);
 }
 
 .overblik__navn {
@@ -193,11 +210,24 @@
 /* En stald er en hvid boks med en række stier indeni */
 .stald {
   margin-bottom: var(--afstand-l);
-  padding: var(--afstand-m);
-  border-radius: var(--hjoerne);
+  padding: var(--afstand-ml);
+  border-radius: var(--hjoerne-stor);
   background-color: var(--farve-baggrund);
   box-shadow: var(--skygge);
 }
+
+/* Accentfarve pr. stald (som staldkortene i Figma).
+   data-stald sættes af js/script.js */
+.stald[data-stald] {
+  box-shadow: inset 0 6px 0 var(--stald-farve, var(--farve-kant)), var(--skygge);
+  padding-top: calc(var(--afstand-ml) + 6px);
+}
+
+.stald[data-stald="gylte"]       { --stald-farve: var(--farve-stald-gylte); }
+.stald[data-stald="loebe"]       { --stald-farve: var(--farve-stald-loebe); }
+.stald[data-stald="draegtighed"] { --stald-farve: var(--farve-stald-draegtighed); }
+.stald[data-stald="fare"]        { --stald-farve: var(--farve-stald-fare); }
+.stald[data-stald="syge"]        { --stald-farve: var(--farve-stald-syge); }
 
 .stald__top {
   display: flex;
@@ -214,31 +244,37 @@
 /* Stierne fordeles i kolonner, der ombrydes på små skærme */
 .stald__stier {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: var(--afstand-m);
 }
 
 /* En sti er en "drop-zone", hvor søer kan trækkes hen */
 .sti {
   min-height: 120px;
-  padding: var(--afstand-s);
-  border: 2px dashed var(--farve-kant);
-  border-radius: var(--hjoerne);
-  background-color: var(--farve-baggrund-alt);
+  padding: var(--afstand-m);
+  border: 1px solid var(--farve-kant);
+  border-radius: var(--hjoerne-stor);
+  background-color: var(--farve-baggrund);
   transition: border-color var(--overgang), background-color var(--overgang);
 }
 
 .sti__top {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   margin-bottom: var(--afstand-s);
-  font-size: var(--tekst-s);
+  font-size: var(--tekst-m);
   font-weight: var(--vaegt-fed);
 }
 
-/* Antal søer / kapacitet, fx "2/4" */
+/* Antal søer / kapacitet, fx "2/4" – vises som badge */
 .sti__antal {
-  color: var(--farve-tekst-svag);
+  padding: 0 var(--afstand-s);
+  border-radius: var(--hjoerne-rund);
+  background-color: var(--farve-baggrund-svag);
+  color: var(--farve-tekst);
+  font-size: var(--tekst-xs);
+  font-weight: var(--vaegt-medium);
 }
 
 .sti__soeer {
@@ -252,32 +288,39 @@
    --ugyldig  = soen må IKKE flyttes hertil (regel brudt)
    --fuld     = stien er fyldt op */
 .sti--gyldig {
-  border-color: var(--farve-succes);
+  border: 2px solid var(--farve-succes);
   background-color: var(--farve-succes-lys);
 }
 
+/* Ikke tilladt: stiplet og nedtonet – ikke kun farve */
 .sti--ugyldig {
-  border-color: var(--farve-fejl);
-  background-color: var(--farve-fejl-lys);
+  border: 1px dashed var(--farve-kant-staerk);
+  background-color: var(--farve-baggrund-svag);
+  opacity: 0.6;
 }
 
 .sti--fuld .sti__antal {
-  color: var(--farve-advarsel);
+  background-color: var(--farve-fejl-lys);
+  color: var(--farve-fejl);
 }
 
 /* En so vises som en lille "pille", der kan trækkes */
 .so {
   padding: var(--afstand-xs) var(--afstand-s);
-  border: 1px solid var(--farve-primaer);
-  border-radius: var(--hjoerne-rund);
+  border: 1px solid var(--farve-kant);
+  border-radius: var(--hjoerne);
   background-color: var(--farve-baggrund);
+  color: var(--farve-tekst);
   font-size: var(--tekst-s);
+  font-weight: var(--vaegt-medium);
   font-family: inherit;
   cursor: grab;
+  transition: border-color var(--overgang), background-color var(--overgang);
 }
 
 .so:hover {
-  background-color: var(--farve-succes-lys);
+  border-color: var(--farve-kant-staerk);
+  background-color: var(--farve-baggrund-alt);
 }
 
 /* Mens soen trækkes, bliver den gennemsigtig */
@@ -293,6 +336,7 @@
 /* Soen er flyttet hertil i databasen, men ikke fysisk endnu */
 .so--afventer {
   border-style: dashed;
+  border-color: var(--farve-advarsel);
   background-color: var(--farve-advarsel-lys);
 }
 
@@ -317,13 +361,14 @@
   margin: auto;
   padding: var(--afstand-l);
   border: none;
-  border-radius: var(--hjoerne);
-  box-shadow: var(--skygge);
+  border-radius: var(--hjoerne-stor);
+  color: var(--farve-tekst);
+  box-shadow: var(--skygge-dialog);
 }
 
 /* Den mørke baggrund bag dialogen */
 .dialog::backdrop {
-  background-color: rgba(0, 0, 0, 0.4);
+  background-color: rgba(26, 30, 25, 0.45);
 }
 
 .dialog__knapper {
@@ -364,7 +409,11 @@
 }
 
 .so-info dt {
-  font-weight: var(--vaegt-fed);
+  color: var(--farve-tekst-svag);
+}
+
+.so-info dd {
+  font-weight: var(--vaegt-medium);
 }
 
 
@@ -372,10 +421,10 @@
 
 /* Centreret boks midt på skærmen */
 .login {
-  width: min(90vw, 380px);
+  width: min(90vw, 420px);
   margin: var(--afstand-xl) auto;
   padding: var(--afstand-l);
-  border-radius: var(--hjoerne);
+  border-radius: var(--hjoerne-stor);
   background-color: var(--farve-baggrund);
   box-shadow: var(--skygge);
 }
@@ -414,7 +463,7 @@
 .regler {
   margin-bottom: var(--afstand-l);
   padding: var(--afstand-s) var(--afstand-m);
-  border-radius: var(--hjoerne);
+  border-radius: var(--hjoerne-stor);
   background-color: var(--farve-baggrund);
   box-shadow: var(--skygge);
 }

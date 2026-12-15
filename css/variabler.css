@@ -5,63 +5,79 @@
    Resten af CSS'en bruger kun disse variabler – så hvis en
    farve ændres i Figma, skal den kun rettes ét sted: her.
 
-   OBS: Værdierne er pladsholdere. Ret dem til, så de matcher
-   farver, fonte og afstande i Figma-designet.
+   Værdierne er overført fra Figma (siden "Designsystem").
+   I parentes står navnet på den tilsvarende Figma-variabel.
    ========================================================== */
 
 :root {
   /* ---------- FARVER ---------- */
-  /* Primær farve: knapper, links og vigtige elementer */
-  --farve-primaer: #2f5d3a;
-  --farve-primaer-hover: #244a2e;   /* lidt mørkere ved hover */
+  /* Primær farve: knapper, links og vigtige elementer (color/action/primary) */
+  --farve-primaer: #1a1e19;
+  --farve-primaer-hover: #2e332c;   /* (color/action/primary-hover) */
 
-  /* Sekundær farve: accenter og fremhævninger */
-  --farve-sekundaer: #e8b04b;
+  /* Sekundær farve: fokusmarkering og info (color/focus, color/status/info) */
+  --farve-sekundaer: #2d5f8b;
+  --farve-sekundaer-lys: #e6eef6;   /* (color/status/info-bg) */
 
   /* Neutrale farver: tekst og baggrunde */
-  --farve-tekst: #1e1e1e;
-  --farve-tekst-svag: #5c5c5c;      /* mindre vigtig tekst */
-  --farve-baggrund: #ffffff;
-  --farve-baggrund-alt: #f5f2ea;    /* sidens baggrund bag kortene */
-  --farve-kant: #dcd7cc;            /* tynde linjer og rammer */
+  --farve-tekst: #1a1e19;           /* (color/text/primary) */
+  --farve-tekst-svag: #5e655b;      /* mindre vigtig tekst (color/text/secondary) */
+  --farve-tekst-deaktiveret: #9aa096; /* (color/text/disabled) */
+  --farve-baggrund: #ffffff;        /* kort og bokse (color/bg/surface) */
+  --farve-baggrund-alt: #f6f7f5;    /* sidens baggrund bag kortene (color/bg/page) */
+  --farve-baggrund-svag: #eceeea;   /* fx stier og felter (color/bg/subtle) */
+  --farve-kant: #d9dcd5;            /* tynde linjer og rammer (color/border/default) */
+  --farve-kant-staerk: #9aa096;     /* inputfelter (color/border/strong) */
 
   /* Statusfarver: bruges til beskeder og regler for flytning */
-  --farve-succes: #2e7d32;          /* gyldig handling */
-  --farve-succes-lys: #e6f4e7;
-  --farve-fejl: #c62828;            /* ugyldig flytning / fejl */
-  --farve-fejl-lys: #fdecea;
-  --farve-advarsel: #b26a00;        /* fx sti næsten fuld */
-  --farve-advarsel-lys: #fff4e0;
+  --farve-succes: #2f6b4f;          /* gyldig handling (color/status/success) */
+  --farve-succes-lys: #e8f2ec;
+  --farve-fejl: #b3261e;            /* ugyldig flytning / fejl (color/status/danger) */
+  --farve-fejl-lys: #fbeae8;
+  --farve-advarsel: #a86300;        /* fx sti næsten fuld (color/status/warning) */
+  --farve-advarsel-lys: #fdf1de;
+
+  /* Stalde: én accentfarve pr. stald (color/barn/...) */
+  --farve-stald-gylte: #c2577f;
+  --farve-stald-loebe: #3f7cb0;
+  --farve-stald-draegtighed: #c98b1a;
+  --farve-stald-fare: #4e8f67;
+  --farve-stald-syge: #7a6a9e;      /* sygestalden findes ikke i Figma endnu */
 
   /* ---------- TYPOGRAFI ---------- */
-  --font-overskrift: "Georgia", serif;
-  --font-tekst: "Helvetica Neue", Arial, sans-serif;
+  /* Inter i Figma. Er Inter ikke installeret, bruges systemets skrift. */
+  --font-overskrift: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-tekst: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  /* Skriftstørrelser: én skala, så alle størrelser hænger sammen */
-  --tekst-xs: 0.75rem;   /* 12px */
-  --tekst-s: 0.875rem;   /* 14px */
-  --tekst-m: 1rem;       /* 16px: standard brødtekst */
-  --tekst-l: 1.25rem;    /* 20px */
-  --tekst-xl: 1.75rem;   /* 28px */
-  --tekst-xxl: 2.5rem;   /* 40px */
+  /* Skriftstørrelser: samme skala som tekststilene i Figma */
+  --tekst-xs: 0.75rem;   /* 12px – Label/Small */
+  --tekst-s: 0.875rem;   /* 14px – Body/Small, Label/Default */
+  --tekst-m: 1rem;       /* 16px – Body/Default, Heading/H3 */
+  --tekst-l: 1.25rem;    /* 20px – Heading/H2 */
+  --tekst-xl: 1.5rem;    /* 24px – Heading/H1 */
+  --tekst-xxl: 2rem;     /* 32px – Display */
 
-  --linjehoejde: 1.6;
-  --linjehoejde-overskrift: 1.2;
+  --linjehoejde: 1.5;
+  --linjehoejde-overskrift: 1.25;
   --vaegt-normal: 400;
-  --vaegt-fed: 700;
+  --vaegt-medium: 500;   /* labels */
+  --vaegt-fed: 600;      /* overskrifter og knapper (Semi Bold) */
 
   /* ---------- AFSTANDE ---------- */
-  /* Afstande bygget på 8px-systemet (nemt at holde ensartet) */
-  --afstand-xs: 0.25rem; /* 4px */
-  --afstand-s: 0.5rem;   /* 8px */
-  --afstand-m: 1rem;     /* 16px */
-  --afstand-l: 2rem;     /* 32px */
-  --afstand-xl: 4rem;    /* 64px */
+  /* Samme afstande som i Figma (spacing/...) */
+  --afstand-xs: 0.25rem; /* 4px  – spacing/1 */
+  --afstand-s: 0.5rem;   /* 8px  – spacing/2 */
+  --afstand-m: 1rem;     /* 16px – spacing/4 */
+  --afstand-ml: 1.5rem;  /* 24px – spacing/6 */
+  --afstand-l: 2rem;     /* 32px – spacing/8 */
+  --afstand-xl: 3rem;    /* 48px – spacing/12 */
 
   /* ---------- ØVRIGE ---------- */
-  --hjoerne: 8px;                    /* afrundede hjørner */
-  --hjoerne-rund: 999px;             /* helt runde (knapper, søer) */
-  --skygge: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --hjoerne: 8px;                    /* knapper og felter (radius/md) */
+  --hjoerne-stor: 12px;              /* kort, stalde og stier (radius/lg) */
+  --hjoerne-rund: 999px;             /* helt runde: badges (radius/full) */
+  --skygge: 0 1px 2px rgba(26, 30, 25, 0.06), 0 0 0 1px var(--farve-kant);
+  --skygge-dialog: 0 16px 48px rgba(0, 0, 0, 0.2);
   --max-bredde: 1200px;              /* max bredde på indholdet */
   --overgang: 0.2s ease;             /* standard animation ved hover */
 }
