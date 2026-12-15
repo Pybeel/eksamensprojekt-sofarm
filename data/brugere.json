@@ -1,0 +1,14 @@
+[
+  {
+    "brugernavn": "leder",
+    "rolle": "leder",
+    "salt": "2217b21977574843fcd9768bf4b38f6c",
+    "hash": "902b17962e9c0e0b8b1636c0c5d0d06cab93aa906915c5f586e09a9d8b0a25f37bc1ff5beb2dfd775efee874965d357abbe2c8f7b45d10a42559d038ecdeb58f"
+  },
+  {
+    "brugernavn": "assistent",
+    "rolle": "assistent",
+    "salt": "c746cce373888af2d90e50da1afb6bc4",
+    "hash": "ff1d7a2690dd8d6a6f81d026d129fff7b07e911e407204ba14385cbb8b3173d4a0d097273a1e6bfb037177a4ebb7a8d12bdd96379ba3eddd33272bbf4810d15f"
+  }
+]

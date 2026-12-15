@@ -1,0 +1,6 @@
+# Databasen der laves, når serveren kører (startdata ligger i data/start-farm.json)
+data/farm.json
+data/farm.json.tmp
+
+node_modules/
+.DS_Store
