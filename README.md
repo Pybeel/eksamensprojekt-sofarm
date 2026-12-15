@@ -16,6 +16,10 @@ node server.js
 
 Åbn derefter <http://localhost:3000> i browseren.
 
+> **Obs:** Åbn ikke `index.html` direkte ved at dobbeltklikke på filen (`file:///…`).
+> Siderne henter data fra serveren, så browseren blokerer kaldene til `/api/…` (CORS-fejl),
+> og login virker ikke. Start altid serveren og brug adressen ovenfor.
+
 Første gang serveren starter, laves databasen `data/farm.json` ud fra startdataene i `data/start-farm.json`.
 Vil man starte forfra med startdataene, sletter man bare `data/farm.json` og genstarter serveren.
 
@@ -189,4 +193,4 @@ Alle `POST` skal sendes med `Content-Type: application/json`. Login sker med en 
 | Bekræft eller rul tilbage efter en frist (valgfri) | Klar |
 | Responsivt og brugervenligt UI med fejlhåndtering | Klar (beskeder til fejl/succes) |
 | Testet grundigt | `npm test` (32 tests) |
-| Design udarbejdet i Figma | Værdier skal overføres til `variabler.css` |
+| Design udarbejdet i Figma | Klar (Figma-værdierne ligger i `css/variabler.css`) |
